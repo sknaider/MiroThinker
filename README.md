@@ -318,9 +318,39 @@ uv run main.py llm=qwen-3 agent=single_agent_keep5 llm.base_url=https://your_bas
 
 #### 1. **Clone the Repository**
 
+**From the official repository:**
+
 ```bash
 git clone https://github.com/MiroMindAI/MiroThinker
 cd MiroThinker
+```
+
+**From your own fork or repository:**
+
+```bash
+# Replace YOUR_USERNAME with your GitHub username or repository URL
+git clone https://github.com/YOUR_USERNAME/MiroThinker
+cd MiroThinker
+
+# Optional: Add the official repository as upstream for updates
+git remote add upstream https://github.com/MiroMindAI/MiroThinker
+```
+
+**Instalación desde tu repositorio (Español):**
+
+Si tienes un fork o copia propia del repositorio:
+
+```bash
+# Reemplaza TU_USUARIO con tu nombre de usuario de GitHub o URL del repositorio
+git clone https://github.com/TU_USUARIO/MiroThinker
+cd MiroThinker
+
+# Opcional: Agrega el repositorio oficial como upstream para recibir actualizaciones
+git remote add upstream https://github.com/MiroMindAI/MiroThinker
+
+# Para sincronizar con el repositorio oficial:
+git fetch upstream
+git merge upstream/main
 ```
 
 #### 2. **Download Benchmark Data**
