@@ -514,9 +514,17 @@ class BenchmarkEvaluator(ABC):
         }
         results_dict = {}  # Store results by task_id to maintain order
 
+        # Get max_workers from config or environment, default to max_concurrent
+        max_workers = self.cfg.benchmark.execution.get("max_workers")
+        if max_workers is None:
+            import os
+            max_workers = int(os.getenv("MAX_WORKERS", str(max_concurrent)))
+
+        print(f"Using ProcessPoolExecutor with max_workers={max_workers}")
+
         executor = None
         try:
-            executor = ProcessPoolExecutor(max_workers=max_concurrent)
+            executor = ProcessPoolExecutor(max_workers=max_workers)
             # Submit all tasks
             future_to_task_id = {}
             for args in worker_args:

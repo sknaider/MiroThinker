@@ -1,0 +1,21 @@
+# Configuración optimizada para sistemas de alto rendimiento
+# RTX 5090 + Ryzen 9950X + 128GB RAM
+defaults:
+  - default
+  - _self_
+
+main_agent:
+  tools:
+    - search_and_scrape_webpage
+    - jina_scrape_llm_summary
+    - tool-python
+  max_turns: 600  # Máximo número de turnos para el agente principal
+
+sub_agents:
+  # Puedes agregar sub-agentes aquí si es necesario
+
+# Configuración de retención de contexto optimizada
+# Con 128GB RAM, podemos mantener más resultados en memoria
+# Mantener los últimos 10 resultados (en lugar de 5)
+# Esto mejora la calidad de las respuestas sin sacrificar mucha memoria
+keep_tool_result: 10
